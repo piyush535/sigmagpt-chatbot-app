@@ -15,7 +15,8 @@ SigmaGPT is an AI-powered chatbot application built using the **Google Gemini AP
 
 ## 🏗️ Architecture
 
-![SigmaGPT Architecture](docs/architecture.svg)
+![SigmaGPT Architecture](<img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/b879b313-5b96-4802-8861-9c2f1fe13e5d" />
+)
 
 SigmaGPT follows a classic three-tier design with an external AI service:
 
