@@ -1,6 +1,6 @@
 # SigmaGPT – Smart AI Workspace 🤖
 
-SigmaGPT is an AI-powered chatbot application built using the **Google Gemini API**. It provides an interactive conversational experience with intelligent chat management and automatic conversation categorization.
+SigmaGPT is an AI-powered chatbot application built using the **Google Gemini API**. It provides an interactive conversational experience with intelligent chat management and automatic conversation categorisation.
 
 🌐 **Live Demo:** [SigmaGPT](https://sigmagpt-chatbot-app.vercel.app)
 
@@ -9,20 +9,51 @@ SigmaGPT is an AI-powered chatbot application built using the **Google Gemini AP
 - **AI-Powered Chat:** Get intelligent responses using Google Gemini.
 - **User Authentication:** Secure user registration and login.
 - **Chat Management:** Create, manage and delete conversations.
-- **Automatic Chat Categorization:** Organizes conversations into relevant topic-based categories.
+- **Automatic Chat Categorisation:** Organises conversations into relevant topic-based categories.
 - **Chat Search:** Easily find previous conversations.
 - **Responsive UI:** Clean and user-friendly interface.
 
+## 🏗️ Architecture
+
+![SigmaGPT Architecture](docs/architecture.svg)
+
+SigmaGPT follows a classic three-tier design with an external AI service:
+
+| Layer | Technology | Responsibility |
+| ----- | ---------- | -------------- |
+| **Frontend** | React.js (Vercel) | Login/register pages, chat window, sidebar with history and categories, chat search |
+| **Backend** | Node.js + Express.js (Render) | REST API, JWT authentication middleware, password hashing with bcryptjs, chat and categorisation logic |
+| **Database** | MongoDB + Mongoose | Persists users (hashed credentials) and chats (messages and categories) |
+| **External AI** | Google Gemini API | Generates chat responses and supports topic-based categorisation |
+
+### Request flow
+
+1. The user opens the React app in the browser and registers or logs in.
+2. The backend verifies credentials (bcryptjs) and returns a **JWT**, which the frontend attaches to every later REST request.
+3. When the user sends a prompt, the backend validates the JWT and forwards the prompt to the **Gemini API**.
+4. Gemini's response is returned to the backend, saved to MongoDB with the chat, and sent back to the UI.
+5. The chat is assigned a topic category, which appears in the sidebar and can be searched.
+
 ## 🛠️ Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | React.js, JavaScript, CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| AI Integration | Google Gemini API |
-| Authentication | JWT, bcryptjs |
-| Deployment | Vercel, Render |
+| Category       | Technologies              |
+| -------------- | ------------------------- |
+| Frontend       | React.js, JavaScript, CSS |
+| Backend        | Node.js, Express.js       |
+| Database       | MongoDB, Mongoose         |
+| AI Integration | Google Gemini API         |
+| Authentication | JWT, bcryptjs             |
+| Deployment     | Vercel, Render            |
+
+## 📁 Project Structure
+
+```
+sigmagpt-chatbot-app/
+├── Backend/      # Express API, auth, chat logic, Mongoose models
+├── Frontend/     # React application
+├── docs/         # Architecture diagram
+└── README.md
+```
 
 ## 🚀 Getting Started
 
@@ -60,10 +91,10 @@ Start the backend and frontend development servers using their respective npm sc
 
 ## 📌 Future Enhancements
 
-- Improved AI-based categorization.
+- Improved AI-based categorisation.
 - Custom user-defined categories.
 - Enhanced search and filtering.
-- Better conversation organization.
+- Better conversation organisation.
 
 ## 👨‍💻 Developer
 
